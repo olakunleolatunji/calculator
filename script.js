@@ -19,6 +19,16 @@ displayScreen.textContent = "0";
 
 const calculatorButtons = document.querySelectorAll('button');
 
+const ALLOWED_KEYS = [
+    '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '+', '-', '*', '/', '=',
+];
+
+const MAPPED_KEYS = {
+    Backspace: "del",
+    Enter: "=",
+    Escape: "clear"
+}
+
 function add(a,b) {
     return a+b;
 }
@@ -198,3 +208,28 @@ calculatorButtons.forEach((button) => {
     })
 })
 
+document.addEventListener('keydown', (e) => {
+    // Allow control keys work
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+    }
+
+    let value;
+
+    // If the key isn't mapped or allowed as defined above, don't accept it
+    if(MAPPED_KEYS[e.key]){
+        value = MAPPED_KEYS[e.key];
+    }
+    else if(ALLOWED_KEYS.includes(e.key)){
+        value = e.key
+    }
+    else{
+        return;
+    }
+
+    // Prevent keyboard keys from doing what they are inherently designed to do
+    // e.g Enter should only work as equals to in this case
+    e.preventDefault();
+
+    handleInput(value);
+})
