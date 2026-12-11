@@ -125,6 +125,10 @@ function isAtLimit(){
     return ((displayScreen.textContent).length === 27);
 }
 
+function isDivisionByZero() {
+    return operator === "/" && parseFloat(operandTwo) === 0;
+}
+
 function handleOpTwoStage(value){
     if (value === "del"){
         let temp = operandTwo;
@@ -134,34 +138,22 @@ function handleOpTwoStage(value){
         }
     }
     else if (['+','-','*','/'].includes(value)) {
-        if (parseFloat(operandTwo) === 0 && operator === "/"){
-            showErrorMessage("Cannot divide by zero");
-            return;
-        }
-        else{
-            result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-            inputStage = "operator";
-            operator = value;
-            operandOne = Number(result.toPrecision(12));
-            operandTwo = "";
-        }
+        result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+        inputStage = "operator";
+        operator = value;
+        operandOne = Number(result.toPrecision(12));
+        operandTwo = "";
     }
     // Allowing two dots in an operand will mess up the functioning of the code
     else if (value === "." && operandTwo.includes(".")){
         
     }
     else if (value === "="){
-        if (parseFloat(operandTwo) === 0 && operator === "/"){
-            showErrorMessage("Cannot divide by zero");
-            return;
-        }
-        else{
-            result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-            operandOne = Number(result.toPrecision(12));
-            operator = "";
-            operandTwo = "";
-            inputStage = "opOne";
-        }
+        result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+        operandOne = Number(result.toPrecision(12));
+        operator = "";
+        operandTwo = "";
+        inputStage = "opOne";
     }
     else{
         operandTwo += value;
@@ -174,6 +166,10 @@ function handleInput(value){
     }
     else if (isAtLimit() && value !== "del"){
         showErrorMessage("Too many characters");
+        return;
+    }
+    else if (isDivisionByZero() && ['+','-','*','/','='].includes(value)) {
+        showErrorMessage("Cannot divide by zero");
         return;
     }
     else if (inputStage === "none"){
