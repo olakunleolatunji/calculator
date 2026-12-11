@@ -14,9 +14,9 @@ function multiply (a,b) {
     return a*b;
 }
 
-let operandOne;
-let operandTwo;
-let operator;
+let operandOne = "";
+let operandTwo = "";
+let operator = "";
 
 function operate(operandOne, operandTwo, operator) {
     if (operator === '+'){
@@ -52,8 +52,8 @@ calculatorButtons.forEach((button) => {
             inputStage = "none";
         }
         else if (inputStage === "none"){
-            if (['+','-','*','/'].includes(e.target.value)) {
-                alert("Digits first!");
+            if (['+','-','*','/','=','del'].includes(e.target.value)) {
+
             }
             else{
                 operandOne = e.target.value;
@@ -65,6 +65,14 @@ calculatorButtons.forEach((button) => {
                 operator = e.target.value;
                 inputStage = "operator";
             }
+            // This does nothing because a user should not be allowed to type two dots at once
+            else if (e.target.value === "." && operandOne.includes(".")){
+                
+            }
+            // User should not be able to equal to anything without a complete expression
+            else if (e.target.value === "="){
+
+            }
             else{
                 operandOne += e.target.value;
             }
@@ -72,6 +80,10 @@ calculatorButtons.forEach((button) => {
         else if (inputStage === "operator"){
             if (['+','-','*','/'].includes(e.target.value)) {
                 operator = e.target.value;
+            }
+            // Equal to comes after second operand, operandOne and operator are inadequate
+            else if (e.target.value === "="){
+
             }
             else{
                 operandTwo = e.target.value;
@@ -83,12 +95,18 @@ calculatorButtons.forEach((button) => {
                 // Cal function. set result to OpOne, set mode to Operator
                 console.log(890);
             }
+            // Allowing two dots in an operand will mess up the functioning of the code
+            else if (e.target.value === "." && operandTwo.includes(".")){
+                
+            }
+            else if (e.target.value === "="){
+                console.log("Isago");
+            }
             else{
                 operandTwo += e.target.value;
             }
         }
-        console.log(operandOne + operator + operandTwo);
-
+        displayScreen.textContent = operandOne + operator + operandTwo;
     })
 })
 
