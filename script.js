@@ -34,6 +34,15 @@ function operate(operandOne, operandTwo, operator) {
     }
 }
 
+function showErrorMessage(message, duration = 500) {
+    const currentText = displayScreen.textContent;
+    displayScreen.textContent = message;
+
+    setTimeout(() => {
+        displayScreen.textContent = currentText;
+    }, duration);
+}
+
 // This tracks what stage the user is at, whether nothing has been typed or
 // if the user is typing the first or second operand, or an operator has been given.
 // This value is used to keep track and know where each input will go to.
@@ -95,22 +104,34 @@ calculatorButtons.forEach((button) => {
         }
         else if (inputStage === "opTwo") {
             if (['+','-','*','/'].includes(e.target.value)) {
-                result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-                inputStage = "operator";
-                operator = e.target.value;
-                operandOne = result;
-                operandTwo = "";
+                if (parseFloat(operandTwo) === 0 && operator === "/"){
+                    showErrorMessage("Cannot divide by zero");
+                    return;
+                }
+                else{
+                    result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+                    inputStage = "operator";
+                    operator = e.target.value;
+                    operandOne = result;
+                    operandTwo = "";
+                }
             }
             // Allowing two dots in an operand will mess up the functioning of the code
             else if (e.target.value === "." && operandTwo.includes(".")){
                 
             }
             else if (e.target.value === "="){
-                result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-                operandOne = result;
-                operator = "";
-                operandTwo = "";
-                inputStage = "opOne";
+                if (parseFloat(operandTwo) === 0 && operator === "/"){
+                    showErrorMessage("Cannot divide by zero");
+                    return;
+                }
+                else{
+                    result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+                    operandOne = result;
+                    operator = "";
+                    operandTwo = "";
+                    inputStage = "opOne";
+                }
             }
             else{
                 operandTwo += e.target.value;
