@@ -14,7 +14,7 @@ function multiply (a,b) {
     return a*b;
 }
 
-let operandOne = 0;
+let operandOne = "0";
 let operandTwo;
 let operator;
 
@@ -32,3 +32,18 @@ function operate(operandOne, operandTwo, operator) {
         return multiply(operandOne,operandTwo);
     }
 }
+
+const displayScreen = document.querySelector('.display');
+displayScreen.textContent = operandOne;
+
+const calculatorButtons = document.querySelectorAll('button');
+
+calculatorButtons.forEach((button) => {
+    button.addEventListener(('click'), (e) => {
+        //return e.target.value;
+        //console.log(e.target.value);
+        operandOne += e.target.value;
+        displayScreen.textContent = operandOne.slice(1);
+    })
+})
+
