@@ -8,6 +8,12 @@ let result;
 // This value is used to keep track and know where each input will go to.
 let inputStage = "none";
 
+const OPERATORS = ['+','/','*','-'];
+// The operators that can trigger a calculation
+const TRIGGER_OPERATORS = ['+','/','*','-','='];
+// These are to be ignored if they are clicked before anything else
+const IGNORE_OPERATORS = ['+','-','*','/','=','del'];
+
 const displayScreen = document.querySelector('.display');
 displayScreen.textContent = "0";
 
@@ -58,7 +64,7 @@ function updateDisplay(){
 }
 
 function handleNoneStage(value){
-    if (['+','-','*','/','=','del'].includes(value)) {
+    if (IGNORE_OPERATORS.includes(value)) {
 
         }
         else{
@@ -76,7 +82,7 @@ function handleOpOneStage(value){
             operandOne = "0";
         }
     }
-    else if (['+','-','*','/'].includes(value)) {
+    else if (OPERATORS.includes(value)) {
         operator = value;
         inputStage = "operator";
     }
@@ -98,7 +104,7 @@ function handleOperatorStage(value){
         operator = "";
         inputStage = "opOne";
     }
-    else if (['+','-','*','/'].includes(value)) {
+    else if (OPERATORS.includes(value)) {
         operator = value;
     }
     // Equal to comes after second operand, operandOne and operator are inadequate
@@ -111,33 +117,14 @@ function handleOperatorStage(value){
     }
 }
 
-function clearCalculator(){
-    operandOne = "0";
-    operandTwo = "";
-    operator = "";
-    result = "";
-    inputStage = "none";
-    updateDisplay();
-    return;
-}
-
-function isAtLimit(){
-    return ((displayScreen.textContent).length === 27);
-}
-
-function isDivisionByZero() {
-    return operator === "/" && parseFloat(operandTwo) === 0;
-}
-
 function handleOpTwoStage(value){
     if (value === "del"){
-        let temp = operandTwo;
-        operandTwo = temp.slice(0,-1);
+        operandTwo = operandTwo.slice(0,-1);
         if(operandTwo.length === 0){
             inputStage = "operator";
         }
     }
-    else if (['+','-','*','/'].includes(value)) {
+    else if (OPERATORS.includes(value)) {
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
         inputStage = "operator";
         operator = value;
@@ -160,6 +147,23 @@ function handleOpTwoStage(value){
     }
 }
 
+function clearCalculator(){
+    operandOne = "0";
+    operandTwo = "";
+    operator = "";
+    result = "";
+    inputStage = "none";
+    updateDisplay();
+}
+
+function isAtLimit(){
+    return ((displayScreen.textContent).length === 27);
+}
+
+function isDivisionByZero() {
+    return operator === "/" && parseFloat(operandTwo) === 0;
+}
+
 function handleInput(value){
     if (value === "clear"){
         clearCalculator();
@@ -168,7 +172,7 @@ function handleInput(value){
         showErrorMessage("Too many characters");
         return;
     }
-    else if (isDivisionByZero() && ['+','-','*','/','='].includes(value)) {
+    else if (isDivisionByZero() && TRIGGER_OPERATORS.includes(value)) {
         showErrorMessage("Cannot divide by zero");
         return;
     }
