@@ -1,4 +1,4 @@
-let operandOne = "";
+let operandOne = "0";
 let operandTwo = "";
 let operator = "";
 let result;
@@ -68,12 +68,11 @@ function operate(operandOne, operandTwo, operator) {
 
 function showErrorMessage(message, duration = 500) {
     isErrorMessageShowing = true;
-    const currentText = displayScreen.textContent;
     displayScreen.textContent = message;
 
     setTimeout(() => {
         isErrorMessageShowing = false;
-        displayScreen.textContent = currentText;
+        updateDisplay();
     }, duration);
 }
 
@@ -93,8 +92,7 @@ function handleNoneStage(value){
 
 function handleOpOneStage(value){
     if (value === "del"){
-        let temp = operandOne;
-        operandOne = temp.slice(0,-1);
+        operandOne = operandOne.slice(0,-1);
         if(operandOne.length === 0){
             inputStage = "none";
             operandOne = "0";
@@ -184,7 +182,7 @@ function isDivisionByZero() {
 
 function handleInput(value){
     if (isErrorMessageShowing){
-
+        return;
     }
     else if (value === "clear"){
         clearCalculator();
