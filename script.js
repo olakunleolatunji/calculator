@@ -95,8 +95,9 @@ calculatorButtons.forEach((button) => {
         }
         else if (inputStage === "opTwo") {
             if (['+','-','*','/'].includes(e.target.value)) {
-                // Cal function. set result to OpOne, set mode to Operator
-                console.log(890);
+                result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+                inputStage = "operator";
+                operandOne = result;
             }
             // Allowing two dots in an operand will mess up the functioning of the code
             else if (e.target.value === "." && operandTwo.includes(".")){
