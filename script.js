@@ -29,6 +29,12 @@ const MAPPED_KEYS = {
     Escape: "clear"
 }
 
+// This variable is used to manage input while error messages are being displayed
+// Before introducing this variable, a bug where users could type in a value during
+// the error message was creating a mismtach between the displayed values and the
+// actual values.
+let isErrorMessageShowing = false;
+
 function add(a,b) {
     return a+b;
 }
@@ -61,10 +67,12 @@ function operate(operandOne, operandTwo, operator) {
 }
 
 function showErrorMessage(message, duration = 500) {
+    isErrorMessageShowing = true;
     const currentText = displayScreen.textContent;
     displayScreen.textContent = message;
 
     setTimeout(() => {
+        isErrorMessageShowing = false;
         displayScreen.textContent = currentText;
     }, duration);
 }
@@ -175,7 +183,10 @@ function isDivisionByZero() {
 }
 
 function handleInput(value){
-    if (value === "clear"){
+    if (isErrorMessageShowing){
+
+    }
+    else if (value === "clear"){
         clearCalculator();
     }
     else if (isAtLimit() && value !== "del"){
