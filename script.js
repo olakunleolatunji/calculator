@@ -14,7 +14,7 @@ function multiply (a,b) {
     return a*b;
 }
 
-let operandOne;
+let operandOne = 0;
 let operandTwo;
 let operator;
 

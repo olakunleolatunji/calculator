@@ -28,6 +28,11 @@ body {
     border: 1px solid black;
     border-radius: 3px;
     margin-bottom: 5px;
+    padding: var(--gap);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    font-size: large;
 }
 
 .rowOne {
