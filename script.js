@@ -63,6 +63,10 @@ calculatorButtons.forEach((button) => {
             result = "";
             inputStage = "none";
         }
+        else if ((displayScreen.textContent).length === 27 && e.target.value != "del"){
+            showErrorMessage("Too many characters");
+            return;
+        }
         else if (inputStage === "none"){
             if (['+','-','*','/','=','del'].includes(e.target.value)) {
 
@@ -131,7 +135,7 @@ calculatorButtons.forEach((button) => {
                     result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
                     inputStage = "operator";
                     operator = e.target.value;
-                    operandOne = result;
+                    operandOne = Number(result.toPrecision(12));
                     operandTwo = "";
                 }
             }
@@ -145,7 +149,8 @@ calculatorButtons.forEach((button) => {
                     return;
                 }
                 else{
-                    operandOne = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+                    result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+                    operandOne = Number(result.toPrecision(12));
                     operator = "";
                     operandTwo = "";
                     inputStage = "opOne";
