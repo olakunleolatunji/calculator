@@ -1,0 +1,86 @@
+/* For the layout, the goal is an equal gap within each button, a little more gap between
+   the display and the buttons */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 50px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid blue;
+    border-radius: 5px;
+    max-width: 300px;
+    padding: 20px;
+    /* This gap is used throughout for uniformity */
+    --gap: 5px;
+    gap: var(--gap);
+}
+
+.display {
+    height: 100px;
+    border: 1px solid black;
+    border-radius: 3px;
+    margin-bottom: 5px;
+}
+
+.rowOne {
+    display: flex;
+    gap: var(--gap);
+}
+
+/* If a row has four buttons, there are three gaps hence the 100% - 3*gap */
+/* This logic applies everywhere */
+/* The goal was for all buttons to have equal widths and gaps asides the wider ones */
+.rowOne .button {
+    flex: 1 0 calc((100% - 3 * var(--gap)) / 4);
+}
+
+.rowTwo {
+    display: flex;
+    gap: var(--gap);
+}
+
+.rowTwo .left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    flex: 1;
+}
+
+.rowTwo .right {
+    display: flex;
+    flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+}
+
+/* Three buttons, two gaps */
+.left .button {
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+}
+
+.right .button {
+    flex: 1 0 0;
+}
+
+.rowThree {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+.rowThree .button {
+    flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+}
+
+.rowThree .doubleWidth {
+    flex: 1 0 0;
+}
+
+.button {
+    background-color: beige;
+    padding: 18px;
+}
