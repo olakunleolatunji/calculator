@@ -100,7 +100,8 @@ calculatorButtons.forEach((button) => {
                 
             }
             else if (e.target.value === "="){
-                console.log("Isago");
+                let result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+                console.log(result);
             }
             else{
                 operandTwo += e.target.value;
