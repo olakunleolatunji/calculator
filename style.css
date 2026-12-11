@@ -1,5 +1,7 @@
 /* For the layout, the goal is an equal gap within each button, a little more gap between
    the display and the buttons */
+/* Button padding if increased will take out the equal button width so I kept it
+   at 18px */
 
 * {
     box-sizing: border-box;
@@ -22,7 +24,7 @@ body {
 }
 
 .display {
-    height: 100px;
+    height: 70px;
     border: 1px solid black;
     border-radius: 3px;
     margin-bottom: 5px;
