@@ -73,7 +73,15 @@ calculatorButtons.forEach((button) => {
             }
         }
         else if (inputStage === "opOne"){
-            if (['+','-','*','/'].includes(e.target.value)) {
+            if (e.target.value === "del"){
+                let temp = operandOne;
+                operandOne = temp.slice(0,-1);
+                if(operandOne.length === 0){
+                    inputStage = "none";
+                    operandOne = "0";
+                }
+            }
+            else if (['+','-','*','/'].includes(e.target.value)) {
                 operator = e.target.value;
                 inputStage = "operator";
             }
@@ -90,7 +98,11 @@ calculatorButtons.forEach((button) => {
             }
         }
         else if (inputStage === "operator"){
-            if (['+','-','*','/'].includes(e.target.value)) {
+            if (e.target.value === "del"){
+                operator = "";
+                inputStage = "opOne";
+            }
+            else if (['+','-','*','/'].includes(e.target.value)) {
                 operator = e.target.value;
             }
             // Equal to comes after second operand, operandOne and operator are inadequate
@@ -103,7 +115,14 @@ calculatorButtons.forEach((button) => {
             }
         }
         else if (inputStage === "opTwo") {
-            if (['+','-','*','/'].includes(e.target.value)) {
+            if (e.target.value === "del"){
+                let temp = operandTwo;
+                operandTwo = temp.slice(0,-1);
+                if(operandTwo.length === 0){
+                    inputStage = "operator";
+                }
+            }
+            else if (['+','-','*','/'].includes(e.target.value)) {
                 if (parseFloat(operandTwo) === 0 && operator === "/"){
                     showErrorMessage("Cannot divide by zero");
                     return;
@@ -126,8 +145,7 @@ calculatorButtons.forEach((button) => {
                     return;
                 }
                 else{
-                    result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-                    operandOne = result;
+                    operandOne = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
                     operator = "";
                     operandTwo = "";
                     inputStage = "opOne";
