@@ -17,6 +17,7 @@ function multiply (a,b) {
 let operandOne = "";
 let operandTwo = "";
 let operator = "";
+let result;
 
 function operate(operandOne, operandTwo, operator) {
     if (operator === '+'){
@@ -49,6 +50,8 @@ calculatorButtons.forEach((button) => {
             operandOne = "";
             operandTwo = "";
             operator = "";
+            displayScreen.textContent = "";
+            result = "";
             inputStage = "none";
         }
         else if (inputStage === "none"){
@@ -100,14 +103,21 @@ calculatorButtons.forEach((button) => {
                 
             }
             else if (e.target.value === "="){
-                let result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-                console.log(result);
+                result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+                operandOne = result;
+                inputStage = "opOne";
             }
             else{
                 operandTwo += e.target.value;
             }
         }
-        displayScreen.textContent = operandOne + operator + operandTwo;
+
+        if(result){
+            displayScreen.textContent = result;
+        }
+        else{
+            displayScreen.textContent = operandOne + operator + operandTwo;
+        }
     })
 })
 
