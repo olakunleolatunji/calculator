@@ -13,3 +13,22 @@ function divide(a,b) {
 function multiply (a,b) {
     return a*b;
 }
+
+let operandOne;
+let operandTwo;
+let operator;
+
+function operate(operandOne, operandTwo, operator) {
+    if (operator === '+'){
+        return add(operandOne,operandTwo);
+    }
+    if (operator === '-'){
+        return subtract(operandOne,operandTwo);
+    }
+    if (operator === '/'){
+        return divide(operandOne,operandTwo);
+    }
+    if (operator === '*'){
+        return multiply(operandOne,operandTwo);
+    }
+}
