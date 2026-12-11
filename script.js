@@ -97,7 +97,9 @@ calculatorButtons.forEach((button) => {
             if (['+','-','*','/'].includes(e.target.value)) {
                 result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
                 inputStage = "operator";
+                operator = e.target.value;
                 operandOne = result;
+                operandTwo = "";
             }
             // Allowing two dots in an operand will mess up the functioning of the code
             else if (e.target.value === "." && operandTwo.includes(".")){
@@ -106,19 +108,16 @@ calculatorButtons.forEach((button) => {
             else if (e.target.value === "="){
                 result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
                 operandOne = result;
+                operator = "";
+                operandTwo = "";
                 inputStage = "opOne";
             }
             else{
                 operandTwo += e.target.value;
             }
         }
-
-        if(result){
-            displayScreen.textContent = result;
-        }
-        else{
-            displayScreen.textContent = operandOne + operator + operandTwo;
-        }
+        
+        displayScreen.textContent = operandOne + operator + operandTwo;
     })
 })
 
