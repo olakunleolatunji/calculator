@@ -53,114 +53,143 @@ function showErrorMessage(message, duration = 500) {
     }, duration);
 }
 
-function handleInput(value){
-    if (value === "clear"){
-        operandOne = "";
-        operandTwo = "";
-        operator = "";
-        displayScreen.textContent = "";
-        result = "";
-        inputStage = "none";
-    }
-    else if ((displayScreen.textContent).length === 27 && value != "del"){
-        showErrorMessage("Too many characters");
-        return;
-    }
-    else if (inputStage === "none"){
-        if (['+','-','*','/','=','del'].includes(value)) {
+function updateDisplay(){
+    displayScreen.textContent = operandOne + operator + operandTwo;
+}
+
+function handleNoneStage(value){
+    if (['+','-','*','/','=','del'].includes(value)) {
 
         }
         else{
             operandOne = value;
             inputStage = "opOne";
         }
-    }
-    else if (inputStage === "opOne"){
-        if (value === "del"){
-            let temp = operandOne;
-            operandOne = temp.slice(0,-1);
-            if(operandOne.length === 0){
-                inputStage = "none";
-                operandOne = "0";
-            }
+}
+
+function handleOpOneStage(value){
+    if (value === "del"){
+        let temp = operandOne;
+        operandOne = temp.slice(0,-1);
+        if(operandOne.length === 0){
+            inputStage = "none";
+            operandOne = "0";
         }
-        else if (['+','-','*','/'].includes(value)) {
-            operator = value;
+    }
+    else if (['+','-','*','/'].includes(value)) {
+        operator = value;
+        inputStage = "operator";
+    }
+    // This does nothing because a user should not be allowed to type two dots at once
+    else if (value === "." && operandOne.includes(".")){
+        
+    }
+    // User should not be able to equal to anything without a complete expression
+    else if (value === "="){
+
+    }
+    else{
+        operandOne += value;
+    }
+}
+
+function handleOperatorStage(value){
+    if (value === "del"){
+        operator = "";
+        inputStage = "opOne";
+    }
+    else if (['+','-','*','/'].includes(value)) {
+        operator = value;
+    }
+    // Equal to comes after second operand, operandOne and operator are inadequate
+    else if (value === "="){
+
+    }
+    else{
+        operandTwo = value;
+        inputStage = "opTwo";
+    }
+}
+
+function clearCalculator(){
+    operandOne = "0";
+    operandTwo = "";
+    operator = "";
+    result = "";
+    inputStage = "none";
+    updateDisplay();
+    return;
+}
+
+function isAtLimit(){
+    return ((displayScreen.textContent).length === 27);
+}
+
+function handleOpTwoStage(value){
+    if (value === "del"){
+        let temp = operandTwo;
+        operandTwo = temp.slice(0,-1);
+        if(operandTwo.length === 0){
             inputStage = "operator";
         }
-        // This does nothing because a user should not be allowed to type two dots at once
-        else if (value === "." && operandOne.includes(".")){
-            
-        }
-        // User should not be able to equal to anything without a complete expression
-        else if (value === "="){
-
+    }
+    else if (['+','-','*','/'].includes(value)) {
+        if (parseFloat(operandTwo) === 0 && operator === "/"){
+            showErrorMessage("Cannot divide by zero");
+            return;
         }
         else{
-            operandOne += value;
+            result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+            inputStage = "operator";
+            operator = value;
+            operandOne = Number(result.toPrecision(12));
+            operandTwo = "";
         }
     }
-    else if (inputStage === "operator"){
-        if (value === "del"){
+    // Allowing two dots in an operand will mess up the functioning of the code
+    else if (value === "." && operandTwo.includes(".")){
+        
+    }
+    else if (value === "="){
+        if (parseFloat(operandTwo) === 0 && operator === "/"){
+            showErrorMessage("Cannot divide by zero");
+            return;
+        }
+        else{
+            result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
+            operandOne = Number(result.toPrecision(12));
             operator = "";
+            operandTwo = "";
             inputStage = "opOne";
         }
-        else if (['+','-','*','/'].includes(value)) {
-            operator = value;
-        }
-        // Equal to comes after second operand, operandOne and operator are inadequate
-        else if (value === "="){
+    }
+    else{
+        operandTwo += value;
+    }
+}
 
-        }
-        else{
-            operandTwo = value;
-            inputStage = "opTwo";
-        }
+function handleInput(value){
+    if (value === "clear"){
+        clearCalculator();
+    }
+    else if (isAtLimit() && value !== "del"){
+        showErrorMessage("Too many characters");
+        return;
+    }
+    else if (inputStage === "none"){
+        handleNoneStage(value);
+    }
+    else if (inputStage === "opOne"){
+        handleOpOneStage(value);
+    }
+    else if (inputStage === "operator"){
+        handleOperatorStage(value);
     }
     else if (inputStage === "opTwo") {
-        if (value === "del"){
-            let temp = operandTwo;
-            operandTwo = temp.slice(0,-1);
-            if(operandTwo.length === 0){
-                inputStage = "operator";
-            }
-        }
-        else if (['+','-','*','/'].includes(value)) {
-            if (parseFloat(operandTwo) === 0 && operator === "/"){
-                showErrorMessage("Cannot divide by zero");
-                return;
-            }
-            else{
-                result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-                inputStage = "operator";
-                operator = value;
-                operandOne = Number(result.toPrecision(12));
-                operandTwo = "";
-            }
-        }
-        // Allowing two dots in an operand will mess up the functioning of the code
-        else if (value === "." && operandTwo.includes(".")){
-            
-        }
-        else if (value === "="){
-            if (parseFloat(operandTwo) === 0 && operator === "/"){
-                showErrorMessage("Cannot divide by zero");
-                return;
-            }
-            else{
-                result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-                operandOne = Number(result.toPrecision(12));
-                operator = "";
-                operandTwo = "";
-                inputStage = "opOne";
-            }
-        }
-        else{
-            operandTwo += value;
-        }
+        handleOpTwoStage(value);
     }
     
-    displayScreen.textContent = operandOne + operator + operandTwo;
+    updateDisplay();
 }
 
 calculatorButtons.forEach((button) => {
