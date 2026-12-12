@@ -16,6 +16,10 @@ const TRIGGER_OPERATORS = ['+','/','*','-','='];
 // These are to be ignored if they are clicked before anything else
 const IGNORE_OPERATORS = ['+','-','*','/','=','del'];
 
+const ERROR_MSG_DURATION = 500;
+const ROUND_PRECISION =  15;
+const DISPLAY_LIMIT = 25;
+
 const displayScreen = document.querySelector('.display');
 displayScreen.textContent = "0";
 
@@ -68,7 +72,7 @@ function operate(operandOne, operandTwo, operator) {
     }
 }
 
-function showErrorMessage(message, duration = 500) {
+function showErrorMessage(message, duration = ERROR_MSG_DURATION) {
     isErrorMessageShowing = true;
     displayScreen.textContent = message;
 
@@ -146,7 +150,7 @@ function handleOpTwoStage(value){
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
         inputStage = "operator";
         operator = value;
-        operandOne = String(Number(result.toPrecision(15)));
+        operandOne = String(Number(result.toPrecision(ROUND_PRECISION)));
         isOperandOneResult = true;
         operandTwo = "";
     }
@@ -156,7 +160,7 @@ function handleOpTwoStage(value){
     }
     else if (value === "="){
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-        operandOne = String(Number(result.toPrecision(15)));
+        operandOne = String(Number(result.toPrecision(ROUND_PRECISION)));
         isOperandOneResult = true;
         operator = "";
         operandTwo = "";
@@ -195,7 +199,7 @@ function clearCalculator(){
 }
 
 function isAtLimit(){
-    return ((displayScreen.textContent).length >= 25);
+    return ((displayScreen.textContent).length >= DISPLAY_LIMIT);
 }
 
 function isDivisionByZero() {
