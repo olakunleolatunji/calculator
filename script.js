@@ -144,7 +144,7 @@ function handleOpTwoStage(value){
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
         inputStage = "operator";
         operator = value;
-        operandOne = Number(result.toPrecision(12));
+        operandOne = String(Number(result.toPrecision(12)));
         operandTwo = "";
     }
     // Allowing two dots in an operand will mess up the functioning of the code
@@ -153,7 +153,7 @@ function handleOpTwoStage(value){
     }
     else if (value === "="){
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-        operandOne = Number(result.toPrecision(12));
+        operandOne = String(Number(result.toPrecision(12)));
         operator = "";
         operandTwo = "";
         inputStage = "opOne";
