@@ -190,6 +190,7 @@ function clearCalculator(){
     operator = "";
     result = "";
     inputStage = "none";
+    isOperandOneResult = false;
     updateDisplay();
 }
 
