@@ -156,10 +156,24 @@ function handleOpTwoStage(value){
         operandOne = String(Number(result.toPrecision(12)));
         operator = "";
         operandTwo = "";
-        inputStage = "opOne";
+        inputStage = "result";
     }
     else{
         operandTwo += value;
+    }
+}
+
+function handleResultStage(value){
+    if(OPERATORS.includes(value)){
+        operator = value;
+        inputStage = "operator";
+    }
+    else if(['del','=','.'].includes(value)){
+        return;
+    }
+    else{
+        operandOne = value;
+        inputStage = "opOne";
     }
 }
 
@@ -206,6 +220,9 @@ function handleInput(value){
     }
     else if (inputStage === "opTwo") {
         handleOpTwoStage(value);
+    }
+    else if (inputStage === "result"){
+        handleResultStage(value);
     }
     
     updateDisplay();
