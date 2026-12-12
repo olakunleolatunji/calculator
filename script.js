@@ -8,6 +8,8 @@ let result;
 // This value is used to keep track and know where each input will go to.
 let inputStage = "none";
 
+// This exists because the stages need to know if operandOne is storing a result or typed input
+// Allow input be backspaced, but results cannot
 let isOperandOneResult = false;
 
 const OPERATORS = ['+','/','*','-'];
@@ -35,10 +37,11 @@ const MAPPED_KEYS = {
     Escape: "clear"
 }
 
-// This variable is used to manage input while error messages are being displayed
-// Before introducing this variable, a bug where users could type in a value during
-// the error message was creating a mismtach between the displayed values and the
-// actual values.
+/* This variable is used to manage input while error messages are being displayed
+   Before introducing this variable, a bug where users could type in a value during
+   the error message was creating a mismtach between the displayed values and the
+   actual values.
+*/
 let isErrorMessageShowing = false;
 
 function add(a,b) {
@@ -78,6 +81,8 @@ function showErrorMessage(message, duration = ERROR_MSG_DURATION) {
 
     setTimeout(() => {
         isErrorMessageShowing = false;
+        // Restore from the current state, not from saved text: saved text can go
+        // stale (or be the error message itself) if the message is triggered again.
         updateDisplay();
     }, duration);
 }
@@ -124,6 +129,8 @@ function handleOpOneStage(value){
 function handleOperatorStage(value){
     if (value === "del"){
         operator = "";
+        /* If the operator was typed after a result, take us back to the result stage
+           to prevent users from deleting the results */
         inputStage = (isOperandOneResult === false) ? "opOne" : "result";
     }
     else if (OPERATORS.includes(value)) {
@@ -150,6 +157,8 @@ function handleOpTwoStage(value){
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
         inputStage = "operator";
         operator = value;
+        /* Numbers takes out trailing zeros and String prevents errors when other
+           functions attempt to use String methods */
         operandOne = String(Number(result.toPrecision(ROUND_PRECISION)));
         isOperandOneResult = true;
         operandTwo = "";
@@ -173,6 +182,7 @@ function handleOpTwoStage(value){
 
 // Without this function, users would get a result, and be able to backspace on
 // the result which isn't bad but is funny behaviour for a calculator
+// Behaviour: operators continue, digit starts a fresh one, backspace, = and . are ignored
 function handleResultStage(value){
     if(OPERATORS.includes(value)){
         operator = value;
@@ -213,13 +223,14 @@ function handleInput(value){
     else if (value === "clear"){
         clearCalculator();
     }
+    // Allow del and =, they don't add characters to the display
     else if (isAtLimit() && value !== "del" && value !== "="){
         showErrorMessage("Too many characters");
         return;
     }
     else if (isDivisionByZero() && TRIGGER_OPERATORS.includes(value)) {
         showErrorMessage("Cannot divide by zero");
-        return;
+        return; // This return prevents updateDisplay() from running
     }
     else if (inputStage === "none"){
         handleNoneStage(value);
