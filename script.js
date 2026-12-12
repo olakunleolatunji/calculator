@@ -8,6 +8,8 @@ let result;
 // This value is used to keep track and know where each input will go to.
 let inputStage = "none";
 
+let isOperandOneResult = false;
+
 const OPERATORS = ['+','/','*','-'];
 // The operators that can trigger a calculation
 const TRIGGER_OPERATORS = ['+','/','*','-','='];
@@ -118,7 +120,7 @@ function handleOpOneStage(value){
 function handleOperatorStage(value){
     if (value === "del"){
         operator = "";
-        inputStage = "opOne";
+        inputStage = (isOperandOneResult === false) ? "opOne" : "result";
     }
     else if (OPERATORS.includes(value)) {
         operator = value;
@@ -145,6 +147,7 @@ function handleOpTwoStage(value){
         inputStage = "operator";
         operator = value;
         operandOne = String(Number(result.toPrecision(12)));
+        isOperandOneResult = true;
         operandTwo = "";
     }
     // Allowing two dots in an operand will mess up the functioning of the code
@@ -154,6 +157,7 @@ function handleOpTwoStage(value){
     else if (value === "="){
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
         operandOne = String(Number(result.toPrecision(12)));
+        isOperandOneResult = true;
         operator = "";
         operandTwo = "";
         inputStage = "result";
@@ -163,6 +167,8 @@ function handleOpTwoStage(value){
     }
 }
 
+// Without this function, users would get a result, and be able to backspace on
+// the result which isn't bad but is funny behaviour for a calculator
 function handleResultStage(value){
     if(OPERATORS.includes(value)){
         operator = value;
@@ -174,6 +180,7 @@ function handleResultStage(value){
     else{
         operandOne = value;
         inputStage = "opOne";
+        isOperandOneResult = false;
     }
 }
 
