@@ -146,7 +146,7 @@ function handleOpTwoStage(value){
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
         inputStage = "operator";
         operator = value;
-        operandOne = String(Number(result.toPrecision(12)));
+        operandOne = String(Number(result.toPrecision(15)));
         isOperandOneResult = true;
         operandTwo = "";
     }
@@ -156,7 +156,7 @@ function handleOpTwoStage(value){
     }
     else if (value === "="){
         result = operate(parseFloat(operandOne), parseFloat(operandTwo), operator);
-        operandOne = String(Number(result.toPrecision(12)));
+        operandOne = String(Number(result.toPrecision(15)));
         isOperandOneResult = true;
         operator = "";
         operandTwo = "";
@@ -194,7 +194,7 @@ function clearCalculator(){
 }
 
 function isAtLimit(){
-    return ((displayScreen.textContent).length === 27);
+    return ((displayScreen.textContent).length >= 25);
 }
 
 function isDivisionByZero() {
