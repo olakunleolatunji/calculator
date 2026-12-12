@@ -209,7 +209,7 @@ function handleInput(value){
     else if (value === "clear"){
         clearCalculator();
     }
-    else if (isAtLimit() && value !== "del"){
+    else if (isAtLimit() && value !== "del" && value !== "="){
         showErrorMessage("Too many characters");
         return;
     }
